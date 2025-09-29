@@ -216,22 +216,18 @@ db.products.aggregate([
 
 Q11. Find the top-rated product in each category (based on average rating).
 db.products.aggregate([
-  // Calculate average rating per product
   {
     $addFields: {
       avgRating: { $avg: "$ratings.score" }
     }
   },
-  // Sort by category and avgRating descending
   { $sort: { category: 1, avgRating: -1 } },
-  // Group by category, pick first (highest avgRating)
   {
     $group: {
       _id: "$category",
       topProduct: { $first: "$$ROOT" }
     }
   },
-  // Project desired fields
   {
     $project: {
       _id: 0,
